@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web by Emmy: Prospecting Dashboard</title>
+<style>
+:root{--bg:#f6f1e4;--ink:#12213d;--mute:#5d6678;--line:#d8cfb8;--gold:#b8892b;--card:#fffaf0;--btn:#12213d;--btnink:#f6f1e4;--c1:#7b8497;--c2:#2f6fe4;--c3:#e0a800;--c4:#1f9d63;--c5:#e07a1f;--c6:#d6342f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1428;--ink:#f3ecda;--mute:#9aa6bf;--line:#26365a;--gold:#d9a93f;--card:#121f3a;--btn:#d9a93f;--btnink:#0b1428;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1428;--ink:#f3ecda;--mute:#9aa6bf;--line:#26365a;--gold:#d9a93f;--card:#121f3a;--btn:#d9a93f;--btnink:#0b1428;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin-inline:auto;padding:20px 16px calc(84px + env(safe-area-inset-bottom,0px))}
+h1{font-size:28px;margin:0}h2{font-size:17px;margin:0 0 10px}
+.sub,.meta{color:var(--mute);font-size:14px}.sub{margin:2px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0}
+.num{font-size:34px;font-weight:700;line-height:1.1;margin-top:6px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button,a.btn{font:inherit;display:inline-block;background:var(--btn);color:var(--btnink);border:0;border-radius:8px;padding:10px 14px;margin-top:12px;text-decoration:none;cursor:pointer;font-weight:600}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 10px;margin:0;font-weight:400}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0 12px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 6px}.prog i{display:block;height:100%;background:var(--gold)}
+.lead{border-bottom:1px solid var(--line);padding:12px 0}.lead:last-child{border:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.acts select{width:auto;padding:6px}.acts a{color:var(--gold)}
+ol{padding-left:20px}li{margin:4px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);max-width:640px;margin-inline:auto}
+nav button{flex:1;background:none;color:var(--mute);margin:0;border-radius:0;padding:14px 4px;font-weight:500}nav button.on{color:var(--gold);font-weight:700}
+.tab{display:none}.tab.on{display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style></head><body>
+
+<section class="tab on" id="t-dash">
+<h1>Dashboard</h1><p class="sub">Your prospecting overview</p>
+<div class="grid">
+<div class="card"><div class="meta">No website</div><div class="num" id="s-all" style="color:var(--c6)">0</div></div>
+<div class="card"><div class="meta">Needs action</div><div class="num" id="s-new" style="color:var(--c3)">0</div></div>
+<div class="card"><div class="meta">Messaged</div><div class="num" id="s-msg" style="color:var(--c2)">0</div></div>
+<div class="card"><div class="meta">Conversion</div><div class="num" id="s-conv" style="color:var(--c4)">0%</div></div>
+</div>
+<div class="card" style="margin-top:12px"><h2>Pipeline</h2><div class="bar" id="bar"></div><div class="leg" id="leg"></div></div>
+<div class="card"><h2>Today's goal <span class="meta" id="streak"></span></h2>
+<div class="prog"><i id="gbar" style="width:0"></i></div><div id="gtxt"></div>
+<label for="goal">Messages per day</label><input id="goal" type="number" min="1" value="10"></div>
+</section>
+
+<section class="tab" id="t-search">
+<h1>Search</h1><p class="sub">Find businesses with no website</p>
+<div class="card"><div class="row">
+<div><label for="stype">Business type</label><select id="stype"><option>restaurants</option><option>charity homes</option><option>NGOs</option><option>grocery stores</option><option>massage spas</option><option>hotels</option></select></div>
+<div><label for="sarea">City or area</label><input id="sarea" placeholder="Ikeja, Lagos"></div></div>
+<a class="btn" id="go" href="#" target="_blank" rel="noopener">Open in Google Maps</a></div>
+<div class="card"><h2>Spot a lead</h2><ol>
+<li>Tap a business in the Maps results.</li>
+<li>Check the buttons under its name.</li>
+<li>No Website button, or only Facebook or Instagram, means a lead.</li>
+<li>Prefer places with many reviews and a phone number.</li>
+<li>Save it in the Leads tab.</li></ol></div>
+</section>
+
+<section class="tab" id="t-leads">
+<h1>Leads</h1><p class="sub">Save and track every business</p>
+<div class="card"><label for="n">Business name</label><input id="n">
+<div class="row"><div><label for="t">Type</label><select id="t"><option>Restaurant</option><option>Charity home</option><option>NGO</option><option>Grocery store</option><option>Other</option></select></div>
+<div><label for="ph">WhatsApp / phone</label><input id="ph" inputmode="tel" placeholder="0803..."></div></div>
+<label for="nt">Notes</label><textarea id="nt" rows="2"></textarea><button id="add">Save lead</button></div>
+<label for="flt">Show</label><select id="flt"></select>
+<div class="card" style="margin-top:12px"><div id="list"></div></div>
+</section>
+
+<section class="tab" id="t-set"><h1>Settings</h1><p class="sub">Your data stays in this browser.</p>
+<div class="card"><label for="pitch">Your pitch message ({name} becomes the business name)</label><textarea id="pitch" rows="6"></textarea></div><div class="card"><button class="alt" id="reset">Delete all leads</button><p class="meta" id="rmsg"></p></div></section>
+
+<nav><button data-t="dash" class="on">Dashboard</button><button data-t="search">Search</button><button data-t="leads">Leads</button><button data-t="set">Settings</button></nav>
+
+<script>
+var K="webbyemmy-v2",D={leads:[],log:[],goal:10};
+var ST=[["New","c1"],["Messaged","c2"],["Replied","c3"],["Won","c4"],["Not on WhatsApp","c5"],["Dead","c6"]];
+function $(i){return document.getElementById(i)}
+function load(){try{var r=localStorage.getItem(K);if(r)D=JSON.parse(r)}catch(e){}}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function day(d){var x=d||new Date();return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}
+function cnt(s){return D.leads.filter(function(l){return l.status===s}).length}
+function wa(p){var d=String(p).replace(/\D/g,"");if(!d)return"";if(d[0]==="0")d="234"+d.slice(1);return"https://wa.me/"+d}
+function stats(){
+  var n=D.leads.length,m=D.leads.filter(function(l){return l.status!=="New"&&l.status!=="Not on WhatsApp"}).length;
+  $("s-all").textContent=n;$("s-new").textContent=cnt("New");$("s-msg").textContent=m;
+  $("s-conv").textContent=(m?Math.round(cnt("Won")/m*100):0)+"%";
+  $("bar").innerHTML=ST.map(function(s){var c=cnt(s[0]);return c?'<i style="flex:'+c+';background:var(--'+s[1]+')"></i>':""}).join("");
+  $("leg").innerHTML=ST.map(function(s){return'<span><span class="dot" style="background:var(--'+s[1]+')"></span>'+s[0]+' <span class="meta">('+cnt(s[0])+')</span></span>'}).join("");
+  var g=D.goal||10,t=D.log.filter(function(x){return x===day()}).length;
+  $("gbar").style.width=Math.min(100,t/g*100)+"%";
+  $("gtxt").textContent=t>=g?"Goal done. Nice work.":(g-t)+" more to go ("+t+" of "+g+")";
+  var s=0,d=new Date();if(D.log.indexOf(day(d))<0)d.setDate(d.getDate()-1);
+  while(D.log.indexOf(day(d))>=0){s++;d.setDate(d.getDate()-1)}
+  $("streak").textContent=s?"· "+s+" day streak":"";
+  $("goal").value=g}
+function list(){
+  var f=$("flt").value,a=D.leads.filter(function(l){return !f||l.status===f});
+  $("list").innerHTML=a.length?a.map(function(l){var w=wa(l.phone);
+  return'<div class="lead"><b>'+esc(l.name)+'</b><div class="meta">'+esc(l.type)+(l.phone?" · "+esc(l.phone):"")+(l.wa?" · on WhatsApp":"")+'</div>'+(l.notes?'<div>'+esc(l.notes)+'</div>':"")+
+  '<div class="acts"><select data-s="'+l.id+'" aria-label="Status">'+ST.map(function(s){return"<option"+(s[0]===l.status?" selected":"")+">"+s[0]+"</option>"}).join("")+'</select>'+(w?'<a href="'+w+'" target="_blank" rel="noopener">WhatsApp</a>':"")+'<button class="alt" data-w="'+l.id+'">On WhatsApp</button><button class="alt" data-x="'+l.id+'">Not on WhatsApp</button><button class="alt" data-p="'+l.id+'">Copy pitch</button><button class="alt" data-d="'+l.id+'">Delete</button></div></div>'}).join(""):'<div class="meta">No leads here yet. Search Maps and save your first one.</div>'}
+function all(){stats();list();save()}
+$("flt").innerHTML='<option value="">All</option>'+ST.map(function(s){return"<option>"+s[0]+"</option>"}).join("");
+$("add").onclick=function(){var n=$("n").value.trim();if(!n){$("n").focus();return}
+  D.leads.unshift({id:Date.now(),name:n,type:$("t").value,phone:$("ph").value.trim(),notes:$("nt").value.trim(),status:"New"});
+  $("n").value=$("ph").value=$("nt").value="";all()};
+$("list").onchange=function(e){var id=e.target.getAttribute("data-s");if(!id)return;
+  D.leads.forEach(function(l){if(String(l.id)===id){if(e.target.value==="Messaged"&&l.status!=="Messaged")D.log.push(day());l.status=e.target.value}});all()};
+$("list").onclick=function(e){var t=e.target,w=t.getAttribute("data-w"),x=t.getAttribute("data-x"),p=t.getAttribute("data-p");if(w||x){D.leads.forEach(function(l){if(String(l.id)===(w||x)){if(w){l.wa=true;if(l.status==="Not on WhatsApp")l.status="New"}else{l.wa=false;l.status="Not on WhatsApp"}}});all();return}if(p){copyPitch(p,t);return}var id=t.getAttribute("data-d");if(!id)return;
+  if(e.target.getAttribute("data-c")!==id){e.target.setAttribute("data-c",id);e.target.textContent="Tap again";return}
+  D.leads=D.leads.filter(function(l){return String(l.id)!==id});all()};
+$("flt").onchange=list;
+$("goal").onchange=function(){D.goal=Math.max(1,+this.value||10);all()};
+function maps(){$("go").href="https://www.google.com/maps/search/"+encodeURIComponent($("stype").value+" in "+$("sarea").value)}
+$("stype").onchange=maps;$("sarea").oninput=maps;
+$("reset").onclick=function(){if(this.getAttribute("data-c")!=="1"){this.setAttribute("data-c","1");this.textContent="Tap again to delete everything";return}
+  D={leads:[],log:[],goal:10};this.textContent="Delete all leads";this.removeAttribute("data-c");$("rmsg").textContent="All leads deleted.";all()};
+document.querySelector("nav").onclick=function(e){var t=e.target.getAttribute("data-t");if(!t)return;
+  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});$("t-"+t).classList.add("on");
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b===e.target)});window.scrollTo(0,0)};
+var DP="Hello, my name is Emmy, a web designer (Web by Emmy). I came across {name} and noticed you don't have a website yet. A website helps more people find you and trust you. I'd love to show you a short demo of what I can build for you. May I send it?";
+$("pitch").onchange=function(){D.pitch=this.value;save()};
+function copyPitch(id,b){var l=D.leads.filter(function(x){return String(x.id)===id})[0],t=(D.pitch||DP).replace(/\{name\}/g,l?l.name:"your business");
+function ok(){b.textContent="Copied"}
+function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){b.textContent="Copy failed"}a.remove()}
+try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+load();$("pitch").value=D.pitch||DP;maps();all();
+</script></body></html>
